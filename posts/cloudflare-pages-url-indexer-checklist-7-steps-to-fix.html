@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudflare Pages URL Indexer Checklist: 7 Steps to Fix</title>
+</head>
+<body style="font-family: system-ui, -apple-system, sans-serif; max-width: 780px; margin: 40px auto; padding: 0 20px; line-height: 1.7; color: #1f2937;">
+  <article>
+    <h1>Cloudflare Pages URL Indexer Checklist: 7 Steps to Fix</h1>
+    <p>Deploying a lightning-fast site on Cloudflare Pages feels amazing until you check Google Search Console and realize zero pages are showing up in search results. If your fresh deployment is lingering in indexation purgatory, the issue usually boils down to misconfigured routing, missing sitemaps, or subtle rendering roadblocks that search bots stumble upon.</p>
+
+<p>Fixing indexation problems doesn't require guessing. Follow this 7-step checklist to diagnose why your site isn't appearing in search results and accelerate your path to full coverage.</p>
+
+<h3>1. Audit Your `_headers` and `_redirects` Files</h3>
+<p>Cloudflare Pages relies heavily on root-level configuration files to handle routing and security headers. If you accidentally deployed a rule with an <code>X-Robots-Tag: noindex</code> header or forced improper 301 redirect loops, web crawlers will immediately bail. Open your repository, inspect your <code>_headers</code> file, and ensure no blanket noindex directives are bleeding into your public-facing pages.</p>
+
+<h3>2. Fix Missing or Invalid Canonical Tags</h3>
+<p>Cloudflare Pages automatically assigns a <code>*.pages.dev</code> subdomain to every project alongside your custom domain. If your HTML templates don't specify an absolute canonical tag pointing to your custom domain, Google might get confused about which version to index, often resulting in neither being prioritized. Ensure every page points strictly to its canonical production URL.</p>
+
+<h3>3. Test JavaScript Rendering and Hydration</h3>
+<p>Modern frontend frameworks hosted on Cloudflare Pages often rely heavily on client-side JavaScript. If your content only renders after a heavy API call or complex client-side hydration, search engine bots may capture a blank screen during their initial render pass. Use the URL Inspection tool in Google Search Console to view the live rendered HTML and verify your core text is actually visible to crawlers.</p>
+
+<h3>4. Optimize and Submit Your XML Sitemap</h3>
+<p>Don't leave discovery up to chance. Generate a clean XML sitemap listing your core URLs and place it in your root directory. Submit this direct URL inside Google Search Console and Bing Webmaster Tools. If you recently updated your content structure, force a fresh crawl request directly through the dashboard.</p>
+
+<h3>5. Resolve Internal Linking Desolation</h3>
+<p>Orphaned pages—URLs with zero internal links pointing to them—are notoriously difficult for search engines to discover and index. Ensure every critical page on your Cloudflare Pages site is accessible via your main navigation, footer, or contextual body links. A healthy internal link tree acts as a clear highway for crawling bots.</p>
+
+<h3>6. Leverage a Professional Site Indexer</h3>
+<p>Sometimes, even with a flawless technical setup, Google simply drags its feet when it comes to crawling newly published web pages. If standard submission methods take weeks to yield results, utilizing a <a href="https://indexbolt.com">fast site indexer tool</a> can dramatically speed up the discovery phase by pinging search engine APIs and signaling that your URLs are ready for processing.</p>
+
+<h3>7. Monitor Server Response Codes and Edge Latency</h3>
+<p>Cloudflare’s edge network is remarkably fast, but misconfigured Worker scripts or faulty edge middleware can occasionally trigger accidental 500-series errors or endless redirect chains specifically for user-agent crawlers. Regularly check your Cloudflare analytics and server logs to guarantee that search bots consistently receive clean <code>200 OK</code> status codes across your entire URL portfolio.</p>
+  </article>
+</body>
+</html>
